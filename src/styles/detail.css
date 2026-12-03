@@ -1,0 +1,123 @@
+/* 世界详情 */
+.detail-title {
+  font-size: clamp(22px, 5vw, 30px);
+  margin: 16px 0 10px;
+  line-height: 1.3;
+}
+.detail-desc {
+  margin-top: 12px;
+  color: var(--text-2);
+  white-space: pre-line;
+}
+.detail-block {
+  margin-top: 22px;
+}
+.detail-block h2 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.stat-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stat-pill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-2);
+}
+.stat-pill b {
+  color: var(--text);
+}
+.start-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(160deg, rgba(139, 108, 255, 0.1), transparent 60%), var(--card);
+}
+.start-card h2 {
+  margin: 0;
+}
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  transition: all 0.15s;
+}
+.option small {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.option-active {
+  border-color: var(--accent);
+  background: rgba(139, 108, 255, 0.16);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.option-active small {
+  color: var(--text-2);
+}
+.save-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.save-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 6px 6px 14px;
+}
+.save-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 6px 0;
+  min-width: 0;
+}
+.save-main small {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* 自定义世界表单 */
+.form-card {
+  margin-top: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-card .btn-row {
+  justify-content: flex-end;
+}
+.stat-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.stat-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 34px;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
