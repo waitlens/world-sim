@@ -4,7 +4,13 @@ import { LlmError, httpError, readSse, wrapNetworkError, type GenRequest } from 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const NAME = 'Gemini';
 
-export const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+export const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+
+/** 把「Gemini 4 Argon」「models/gemini-4-neon」这类写法规范成接口要的模型 ID */
+export function normalizeGeminiModel(raw: string): string {
+  const s = raw.trim().replace(/^models\//i, '').toLowerCase().replace(/[\s_]+/g, '-');
+  return s || 'gemini-3.8-flash';
+}
 
 interface GeminiPart {
   text?: string;
@@ -43,7 +49,7 @@ function headers(settings: Settings) {
 }
 
 function modelPath(settings: Settings) {
-  return `${BASE}/${encodeURIComponent(settings.gemini.model.trim() || 'gemini-3.8-flash')}`;
+  return `${BASE}/${encodeURIComponent(normalizeGeminiModel(settings.gemini.model))}`;
 }
 
 export async function geminiStream(settings: Settings, req: GenRequest): Promise<string> {
